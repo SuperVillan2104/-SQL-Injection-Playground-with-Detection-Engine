@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NEURAL_PULSE // SOC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header">
+        <div style="font-family: 'Orbitron'; color: var(--cyan); letter-spacing: 3px;">NEURAL_PULSE // V4</div>
+        <div style="color: var(--magenta); font-size: 0.8rem;">[ SYSTEM_VULNERABLE ]</div>
+    </div>
+
+    <div class="dashboard">
+        <div class="panel">
+            <div class="panel-label">COMMAND_MODULE</div>
+            <form action="login.php" method="POST" style="margin-top: 10px;">
+                <label style="font-size: 0.7rem; color: #888;">TARGET: /login.php</label>
+                <input type="text" name="username" value="admin' --" required>
+                <input type="password" name="password" placeholder="PASSWORD (Ignored)">
+                <button type="submit" class="btn btn-exploit">EXECUTE INJECTION</button>
+            </form>
+
+            <div style="margin-top: 40px; border-top: 1px solid #333; padding-top: 20px;">
+                <label style="font-size: 0.7rem; color: #888;">TARGET: /secure_login.php</label>
+                <form action="secure_login.php" method="POST" style="margin-top: 10px;">
+                    <input type="hidden" name="username" value="admin' --">
+                    <input type="hidden" name="password" value="x">
+                    <button type="submit" class="btn btn-secure">TEST DEFENSE PATCH</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-label">LIVE_TRACE_LOG</div>
+            <div class="terminal">
+                <span style="color: var(--cyan)">[INIT] Neural Link Online...</span><br>
+                <span>[INFO] Database Engine: SQLite3</span><br>
+                <span>[INFO] Port 3000 Active</span><br>
+                <span style="color: var(--magenta)">[WARN] Unsanitized inputs detected.</span><br>
+                > _
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-label">DATA_VAULT</div>
+            <table class="db-table" style="margin-top: 10px;">
+                <thead><tr><th>ID</th><th>USER</th><th>HASH</th></tr></thead>
+                <tbody>
+                    <tr style="color: var(--magenta);"><td>01</td><td>admin</td><td>S3cr3t!</td></tr>
+                    <tr><td>02</td><td>kanishka</td><td>bca_stud</td></tr>
+                    <tr><td>03</td><td>guest</td><td>guest_00</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
